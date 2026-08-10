@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bdb2ff" />
+      <stop offset="100%" stop-color="#705ecf" />
+    </linearGradient>
+    <linearGradient id="snakeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#2b1b54" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Block Container -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#bgGrad)" filter="url(#shadow)" />
+
+  <!-- Inner Python Snake & Logic Blocks Icon -->
+  <path d="M 22 18 C 22 14, 30 14, 34 14 C 42 14, 46 18, 46 24 C 46 30, 40 32, 34 32 L 28 32 C 22 32, 18 36, 18 42 C 18 48, 24 50, 32 50 C 40 50, 44 46, 44 42" 
+        fill="none" stroke="url(#snakeGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Snake Eye -->
+  <circle cx="26" cy="18" r="2" fill="#ffffff" />
+
+  <!-- Code Block Snap Notch -->
+  <path d="M 44 28 L 50 28 L 50 36 L 44 36 Z" fill="#fffffc" opacity="0.9" />
+</svg>

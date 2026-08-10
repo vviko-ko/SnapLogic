@@ -1,0 +1,59 @@
+.palette-sidebar {
+    -fx-background-color: #2c3e50;
+}
+.palette-heading, .console-heading {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.palette-item {
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.palette-item-label {
+    -fx-text-fill: white;
+    -fx-padding: 0 0 0 10;
+    -fx-font-weight: bold;
+}
+.palette-variable, .block-variable { -fx-background-color: #3498db; }
+.palette-print, .block-print { -fx-background-color: #2ecc71; }
+.palette-conditional, .block-conditional { -fx-background-color: #e67e22; }
+.palette-loop, .block-loop { -fx-background-color: #9b59b6; }
+
+.block-view {
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(0,0,0,0.15);
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 1);
+}
+.nested-drop-zone {
+    -fx-background-color: rgba(255,255,255,0.35);
+    -fx-background-radius: 4;
+    -fx-border-color: rgba(255,255,255,0.6);
+    -fx-border-style: dashed;
+    -fx-border-radius: 4;
+}
+.nested-label {
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-style: italic;
+}
+.canvas-area {
+    -fx-background-color: #ecf0f1;
+}
+.snap-indicator {
+    -fx-fill: #e74c3c;
+}
+.console-area {
+    -fx-background-color: #1e272e;
+}
+.console-output {
+    -fx-control-inner-background: #0f1720;
+    -fx-text-fill: #2ecc71;
+    -fx-font-family: "Consolas", monospace;
+}
+.run-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

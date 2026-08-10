@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snap Logic - Interactive Studio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Navbar -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="favicon.svg" alt="Snap Logic Logo" class="brand-logo" width="38" height="38">
+        <div>
+          <h1>Snap Logic</h1>
+          <span class="subtitle">Interactive Drag & Drop Educational Interpreter</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="preset-selector">
+          <label for="presetSelect">Load Example:</label>
+          <select id="presetSelect">
+            <option value="">-- Select Preset --</option>
+            <option value="basic">1. Basic Assignment & Print</option>
+            <option value="loop">2. For Loop Counter</option>
+            <option value="ifelse">3. If/Else Conditional</option>
+            <option value="accumulator">4. Sum Accumulator (1 to 5)</option>
+          </select>
+        </div>
+        <button id="runBtn" class="btn btn-primary">
+          <span class="icon">▶</span> Run Program
+        </button>
+        <button id="stepBtn" class="btn btn-secondary">
+          <span class="icon">⏭</span> Step
+        </button>
+        <button id="resetBtn" class="btn btn-outline">
+          <span class="icon">↺</span> Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="workspace-layout">
+      <!-- Left Sidebar: Palette -->
+      <aside class="palette-sidebar">
+        <h2>Block Palette</h2>
+        <p class="palette-instruction">Drag blocks into the workspace canvas</p>
+        
+        <div class="palette-items">
+          <div class="palette-item block-variable" draggable="true" data-type="variable">
+            <div class="block-header">
+              <span class="block-tag">Variable</span>
+              <span class="block-icon">x =</span>
+            </div>
+            <div class="block-desc">Set a variable value</div>
+          </div>
+
+          <div class="palette-item block-print" draggable="true" data-type="print">
+            <div class="block-header">
+              <span class="block-tag">Print</span>
+              <span class="block-icon">print()</span>
+            </div>
+            <div class="block-desc">Output value or string</div>
+          </div>
+
+          <div class="palette-item block-loop" draggable="true" data-type="loop">
+            <div class="block-header">
+              <span class="block-tag">For Loop</span>
+              <span class="block-icon">for i in range</span>
+            </div>
+            <div class="block-desc">Repeat block sequence</div>
+          </div>
+
+          <div class="palette-item block-ifelse" draggable="true" data-type="ifelse">
+            <div class="block-header">
+              <span class="block-tag">If / Else</span>
+              <span class="block-icon">if ... else</span>
+            </div>
+            <div class="block-desc">Conditional branching</div>
+          </div>
+        </div>
+
+        <div class="trash-zone" id="trashZone">
+          <span class="trash-icon">🗑️</span>
+          <span>Drag block here to delete</span>
+        </div>
+      </aside>
+
+      <!-- Center: Workspace Canvas -->
+      <section class="canvas-section">
+        <div class="section-header">
+          <h2>Workspace Canvas</h2>
+          <span class="badge" id="blockCountBadge">0 Blocks</span>
+        </div>
+        <div class="canvas-dropzone" id="canvasDropzone">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🧩</div>
+            <h3>Your workspace is empty</h3>
+            <p>Drag blocks from the left palette to start building your Python program!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Code Generator, Variable Inspector & Console -->
+      <aside class="inspector-panel">
+        <!-- Python Code Output -->
+        <div class="panel-card code-card">
+          <div class="card-header">
+            <h3>Generated Python Code</h3>
+            <button id="copyCodeBtn" class="btn-sm">Copy</button>
+          </div>
+          <pre><code id="pythonCodeOutput"># Drag blocks into workspace to generate Python code...</code></pre>
+        </div>
+
+        <!-- Variable State Inspector -->
+        <div class="panel-card variables-card">
+          <div class="card-header">
+            <h3>Live Variable State</h3>
+            <span class="active-dot" id="activeStatusDot"></span>
+          </div>
+          <div class="variable-table-container">
+            <table class="variable-table">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Value</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody id="variableTableBody">
+                <tr>
+                  <td colspan="3" class="empty-table">No variables initialized</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Output Console -->
+        <div class="panel-card console-card">
+          <div class="card-header">
+            <h3>Console Output</h3>
+            <button id="clearConsoleBtn" class="btn-sm">Clear</button>
+          </div>
+          <div class="console-output" id="consoleOutput">
+            <div class="console-line system-line">> Ready to run. Press "Run Program".</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
